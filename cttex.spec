@@ -9,6 +9,8 @@ Source0:	%{name}_%{version}.tar.bz2
 Patch0:		ctte-121-cflags.patch
 Requires:	locales-th
 
+BuildRequires:	make
+
 %description
 The main part of Cttex is a Thai word separator algorithm using
 a dictionary. A wrapper for formatting Thai LaTeX document file is provided
