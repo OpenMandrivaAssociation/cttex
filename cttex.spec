@@ -7,6 +7,7 @@ Group:		System/Internationalization
 Url:		https://linux.thai.net/pub/thailinux/cvs/software/cttex/
 Source0:	%{name}_%{version}.tar.bz2
 Patch0:		ctte-121-cflags.patch
+Patch1:		cttex-c23.patch
 Requires:	locales-th
 
 BuildRequires:	make

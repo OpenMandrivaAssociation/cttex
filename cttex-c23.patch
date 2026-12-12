@@ -1,0 +1,66 @@
+--- cttex-1.23/dict2state.c	2001-02-28 13:31:40.000000000 +0100
++++ cttex-1.23/dict2state.c	2026-12-12 23:56:10.581260462 +0100
+@@ -50,9 +50,9 @@
+ unsigned char *wordptr[MAXWORD];
+ int numword;                    /* Number of words in memory */
+ 
+-main()
++int main(void)
+ {
+-  FILE *fp, *fopen();
++  FILE *fp;
+   unsigned char inputfile[80];
+   unsigned char str[MAXLINELENGTH], out[MAXLINELENGTH];
+   int i, count, nn;
+@@ -89,7 +89,7 @@
+ 
+ void readfile(unsigned char *fname)
+ {
+-  FILE *fp, *fopen();
++  FILE *fp;
+   unsigned char str[MAXWORDLENGTH];
+   unsigned char *ostr;
+   int l, i;
+--- cttex-1.23/cttex.c	2001-02-28 13:48:16.000000000 +0100
++++ cttex-1.23/cttex.c	2026-12-12 23:56:34.273394592 +0100
+@@ -95,11 +95,9 @@
+ int iDifPtr;
+ 
+ /* main() : Wrapper for Thai LaTeX */
+-int main(argc, argv)
+-int argc;
+-char *argv[];
++int main(int argc, char *argv[])
+ {
+-  FILE *fp, *fopen();
++  FILE *fp;
+   unsigned char str[MAXLINELENGTH], out[MAXLINELENGTH];
+   unsigned char *retval;
+   int i, j, thaimode, c, cr;
+@@ -713,7 +711,7 @@
+ 	cutlist[cutpoint] = matchoff;
+ 	dooneline2sub(in+matchoff,cutlist,cutpoint+1,curerr,0);
+ 	if(bStopNow)
+-	  return;
++	  return curerr;
+       }
+       if(!flags) {
+ 	i=1;
+@@ -725,7 +723,7 @@
+ 	      cutlist[cutpoint] = -i;
+ 	      dooneline2sub(in+i,cutlist,cutpoint+1,curerr+ii,1);
+ 	      if(bStopNow)
+-		return;
++		return curerr;
+ 	    }
+ 	  }
+ 	  i++;
+@@ -741,7 +739,7 @@
+ 	  cutlist[cutpoint] = -100-i;  /* Negative indicates unknown word */
+ 	  dooneline2sub(in+i,cutlist,cutpoint+1,curerr+1,0);
+ 	  if(bStopNow)
+-	    return;
++	    return curerr;
+ 	}
+     }
+     return curerr;
